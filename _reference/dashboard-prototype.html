@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bébétopédie — ACNH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3e9d2;
+    --paper-warm: #ebdcb8;
+    --paper-soft: #fbf4e1;
+    --paper-edge: #ddc89e;
+    --ink: #2a3024;
+    --ink-soft: #5a6450;
+    --ink-faded: #8c8973;
+    --moss: #5d8a3a;
+    --moss-deep: #3d5b25;
+    --leaf: #8fbf5e;
+    --leaf-pale: #c8e0a8;
+    --terracotta: #b8533c;
+    --ochre: #d4a447;
+    --coral: #e07b6e;
+    --rain: #6b8eb3;
+    --gold: #c9a44a;
+    --shadow-1: 0 1px 2px rgba(42, 48, 36, 0.08);
+    --shadow-2: 0 4px 14px rgba(42, 48, 36, 0.10);
+    --shadow-3: 0 12px 36px rgba(42, 48, 36, 0.16);
+    --border: 1px solid rgba(42, 48, 36, 0.12);
+    --border-strong: 1px solid rgba(42, 48, 36, 0.25);
+  }
+  * { box-sizing: border-box; }
+  *::selection { background: var(--ochre); color: var(--ink); }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 80% 0%, rgba(212, 164, 71, 0.18), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 0% 100%, rgba(93, 138, 58, 0.14), transparent 60%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.18 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+  }
+
+  /* Layout */
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  /* Header */
+  header.brand {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .brand-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+  }
+  h1.brand-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1;
+    margin: 0;
+    color: var(--moss-deep);
+    letter-spacing: -0.02em;
+  }
+  .brand-name::after {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.2em;
+    border-radius: 50%;
+    background: var(--terracotta);
+    vertical-align: 0.1em;
+  }
+  .brand-sub {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+  .brand-stats {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .stat-card {
+    background: var(--paper-soft);
+    border: var(--border);
+    border-radius: var(--r-md, 14px);
+    padding: 0.65rem 0.9rem;
+    min-width: 100px;
+    box-shadow: var(--shadow-1);
+  }
+  .stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    display: block;
+  }
+  .stat-card .num .total {
+    font-size: 0.85rem;
+    color: var(--ink-faded);
+    font-weight: 400;
+  }
+  .stat-card .lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+    margin-top: 0.3rem;
+    display: block;
+  }
+  .stat-card.accent { background: var(--moss); color: var(--paper-soft); border-color: var(--moss-deep); }
+  .stat-card.accent .num, .stat-card.accent .lbl { color: var(--paper-soft); }
+  .stat-card.accent .num .total { color: rgba(251, 244, 225, 0.65); }
+
+  /* Tabs */
+  nav.tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: var(--border-strong);
+  }
+  nav.tabs button {
+    background: none;
+    border: none;
+    padding: 0.85rem 1.25rem 1rem;
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink-faded);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.15s;
+    font-style: italic;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active { color: var(--moss-deep); }
+  nav.tabs button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 1rem; right: 1rem;
+    height: 3px;
+    background: var(--terracotta);
+    border-radius: 2px 2px 0 0;
+  }
+  nav.tabs button .tab-meta {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+    font-style: normal;
+    margin-top: 0.15rem;
+    font-weight: 500;
+  }
+
+  /* Filter bar */
+  .filters {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .chip {
+    background: transparent;
+    border: var(--border);
+    color: var(--ink-soft);
+    border-radius: 99px;
+    padding: 0.4rem 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .chip:hover { background: var(--paper-soft); border-color: var(--ink-soft); }
+  .chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper-soft);
+  }
+  .chip.active.rain {
+    background: var(--rain);
+    border-color: var(--rain);
+  }
+  .filters .divider {
+    width: 1px;
+    height: 1.2rem;
+    background: var(--paper-edge);
+    margin: 0 0.25rem;
+  }
+
+  /* Views */
+  .view { display: none; animation: fadeIn 0.25s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Block (section) */
+  .block { margin-bottom: 2rem; }
+  .block-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .block-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+  .block-title .accent {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+  .block-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+  }
+
+  /* Hero block (Maintenant) */
+  .hero {
+    background: linear-gradient(135deg, var(--paper-soft), var(--paper-warm));
+    border: var(--border);
+    border-radius: var(--r-lg, 24px);
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-2);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(circle, var(--leaf-pale), transparent 70%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero-row {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .hero-kicker {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+  }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1;
+  }
+  .hero-clock {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    background: var(--paper);
+    padding: 0.35rem 0.75rem;
+    border-radius: 99px;
+    border: var(--border);
+  }
+  .hero-clock .live {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Card grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 0.85rem;
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+  }
+
+  /* Critter card */
+  .critter {
+    background: var(--paper-soft);
+    border: var(--border);
+    border-radius: var(--r-md, 14px);
+    padding: 0.85rem;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    box-shadow: var(--shadow-1);
+    overflow: hidden;
+  }
+  .critter:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+    border-color: var(--ink-faded);
+  }
+  .critter[data-caught="1"] {
+    background: var(--paper-warm);
+    border-color: var(--leaf);
+  }
+  .critter[data-caught="1"] .critter-icon {
+    opacity: 0.5;
+    filter: saturate(0.6);
+  }
+  .critter[data-caught="1"] .critter-name {
+    text-decoration: line-through;
+    text-decoration-color: var(--moss);
+    text-decoration-thickness: 1.5px;
+    color: var(--ink-soft);
+  }
+  .critter[data-caught="1"]::after {
+    content: '✓';
+    position: absolute;
+    top: 0.5rem; right: 0.5rem;
+    width: 22px; height: 22px;
+    background: var(--moss);
+    color: var(--paper-soft);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+  .critter-icon-wrap {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border-radius: var(--r-sm, 6px);
+    margin-bottom: 0.55rem;
+    position: relative;
+  }
+  .critter-icon {
+    max-width: 56px;
+    max-height: 56px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+  }
+  .critter-fallback {
+    font-size: 1.8rem;
+    opacity: 0.4;
+  }
+  .critter-name {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.1rem;
+    line-height: 1.15;
+    color: var(--ink);
+    padding-right: 1.5rem;
+  }
+  .critter-en {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-faded);
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.04em;
+  }
+  .critter-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+  .critter-meta .row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .critter-meta .ic {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .badge.urgent {
+    background: var(--terracotta);
+    color: var(--paper-soft);
+  }
+  .badge.new {
+    background: var(--ochre);
+    color: var(--ink);
+  }
+  .badge.rain {
+    background: var(--rain);
+    color: var(--paper-soft);
+  }
+  .badge.kind-fish { background: var(--rain); color: var(--paper-soft); }
+  .badge.kind-bugs { background: var(--leaf); color: var(--moss-deep); }
+  .badge.kind-sea { background: var(--moss-deep); color: var(--paper-soft); }
+  .critter-badges {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Later today list */
+  .later-section {
+    margin-bottom: 1.5rem;
+  }
+  .later-hour {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed var(--paper-edge);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .later-hour .h-time {
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+  .later-hour .h-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-faded);
+    font-style: normal;
+    letter-spacing: 0.1em;
+  }
+
+  /* Month nav */
+  .month-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .month-nav button {
+    background: var(--paper-soft);
+    border: var(--border);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+  }
+  .month-nav button:hover { background: var(--ink); color: var(--paper-soft); border-color: var(--ink); }
+  .month-nav h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    font-style: italic;
+    margin: 0;
+    color: var(--ink);
+    flex: 1;
+  }
+  .month-nav .month-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-faded);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Setup view */
+  .setup-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--paper-soft);
+    border: var(--border);
+    border-radius: var(--r-md, 14px);
+    flex-wrap: wrap;
+  }
+  .setup-counter {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .setup-counter .small {
+    font-size: 0.85rem;
+    color: var(--ink-faded);
+    font-weight: 400;
+  }
+  .setup-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    background: var(--paper);
+    border: var(--border);
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--r-sm, 6px);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper-soft); border-color: var(--ink); }
+  .btn.primary { background: var(--moss); color: var(--paper-soft); border-color: var(--moss-deep); }
+  .btn.primary:hover { background: var(--moss-deep); }
+  .setup-grid-wrap {
+    background: var(--paper-warm);
+    border: var(--border);
+    border-radius: var(--r-md, 14px);
+    padding: 0.75rem;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(42,48,36,0.06);
+  }
+  .setup-grid-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-faded);
+    margin-bottom: 0.5rem;
+    padding: 0 0.25rem;
+  }
+  .setup-grid {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 4px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-faded) transparent;
+  }
+  .setup-grid::-webkit-scrollbar { height: 8px; }
+  .setup-grid::-webkit-scrollbar-track { background: transparent; }
+  .setup-grid::-webkit-scrollbar-thumb { background: var(--paper-edge); border-radius: 4px; }
+  .setup-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+  .cell {
+    width: 92px;
+    height: 92px;
+    background: var(--paper);
+    border: 1.5px solid var(--paper-edge);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 4px 4px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s, box-shadow 0.1s, border-color 0.1s, background 0.1s;
+    user-select: none;
+  }
+  .cell:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-2);
+    border-color: var(--ink-faded);
+    z-index: 2;
+  }
+  .cell .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--ink-faded);
+    letter-spacing: 0.04em;
+    align-self: flex-start;
+    line-height: 1;
+  }
+  .cell .icon {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+  }
+  .cell .icon img {
+    max-width: 50px;
+    max-height: 50px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    transition: filter 0.2s;
+  }
+  .cell .nm {
+    font-size: 0.6rem;
+    text-align: center;
+    line-height: 1.05;
+    color: var(--ink);
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Uncaught: dark silhouette like the in-game Critterpedia */
+  .cell[data-caught="0"] .icon img {
+    filter: brightness(0) opacity(0.4);
+  }
+  .cell[data-caught="0"] .nm {
+    color: var(--ink-faded);
+  }
+  .cell[data-caught="0"]:hover .icon img {
+    filter: brightness(0) opacity(0.55);
+  }
+  /* Caught: full color, soft accent */
+  .cell[data-caught="1"] {
+    background: linear-gradient(165deg, var(--leaf-pale), var(--paper-soft));
+    border-color: var(--moss);
+  }
+  .cell[data-caught="1"]::after {
+    content: '✓';
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    color: var(--moss-deep);
+    font-weight: 700;
+    font-size: 0.7rem;
+  }
+  /* Search hit */
+  .cell.hit {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+  /* Show-all-icons mode */
+  .setup-grid.show-icons .cell[data-caught="0"] .icon img {
+    filter: saturate(0.4) opacity(0.6);
+  }
+  .setup-search {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.45rem 0.75rem;
+    border: var(--border);
+    border-radius: 99px;
+    background: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .setup-search:focus { border-color: var(--moss); }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--ink-faded);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+  .empty::before {
+    content: '🍃';
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--paper-edge);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-faded);
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+  footer a { color: var(--moss-deep); text-decoration: none; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--ink);
+    color: var(--paper-soft);
+    padding: 0.75rem 1rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow-3);
+    z-index: 100;
+    transition: transform 0.3s cubic-bezier(.5, 0, .25, 1.5);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast button {
+    background: none;
+    border: 1px solid var(--paper-edge);
+    color: var(--paper-soft);
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  /* Mini sparkline of months */
+  .month-strip {
+    display: flex;
+    gap: 1px;
+    margin-top: 0.4rem;
+  }
+  .month-strip span {
+    flex: 1;
+    height: 4px;
+    background: var(--paper-edge);
+  }
+  .month-strip span.on { background: var(--moss); }
+  .month-strip span.cur { background: var(--terracotta); }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(42,48,36,0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 200;
+    padding: 1rem;
+    animation: fadeIn 0.15s ease;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--paper-soft);
+    border: var(--border);
+    border-radius: var(--r-lg, 24px);
+    padding: 1.5rem;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: var(--shadow-3);
+  }
+  .modal h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--moss-deep);
+  }
+  .modal p.modal-msg {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .modal textarea {
+    flex: 1;
+    min-height: 220px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.7rem;
+    border: var(--border);
+    border-radius: var(--r-sm, 6px);
+    resize: vertical;
+    background: var(--paper);
+    color: var(--ink);
+    width: 100%;
+    line-height: 1.4;
+  }
+  .modal textarea:focus { outline: none; border-color: var(--moss); }
+  .modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <div class="brand-title">
+      <span class="brand-eyebrow">Animal Crossing · New Horizons</span>
+      <h1 class="brand-name">Bébétopédie</h1>
+      <span class="brand-sub">Carnet de capture, hémisphère nord</span>
+    </div>
+    <div class="brand-stats">
+      <div class="stat-card">
+        <span class="num"><span id="stat-total-caught">0</span> <span class="total">/ 200</span></span>
+        <span class="lbl">Total bébétopédie</span>
+      </div>
+      <div class="stat-card accent">
+        <span class="num"><span id="stat-month-caught">0</span> <span class="total">/ <span id="stat-month-total">0</span></span></span>
+        <span class="lbl">Capturable ce mois</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="today">Aujourd'hui<span class="tab-meta" id="tab-today-date">—</span></button>
+    <button class="tab-btn" data-view="month">Ce mois<span class="tab-meta" id="tab-month-name">—</span></button>
+    <button class="tab-btn" data-view="setup">Saisie initiale<span class="tab-meta">État de départ</span></button>
+  </nav>
+
+  <div class="filters">
+    <button class="chip active" data-fk="all">Tout</button>
+    <button class="chip" data-fk="fish">Poissons</button>
+    <button class="chip" data-fk="bugs">Insectes</button>
+    <button class="chip" data-fk="sea">Marines</button>
+    <span class="divider"></span>
+    <button class="chip" data-fc="missing">Manquants seulement</button>
+    <button class="chip rain" data-fc="rain">🌧 Pluie</button>
+  </div>
+
+  <main>
+    <section class="view view-today active">
+      <div class="hero">
+        <div class="hero-row">
+          <div class="hero-kicker">
+            <div>
+              <span class="hero-eyebrow">À cette heure-ci</span>
+              <h2 class="hero-title">Maintenant</h2>
+            </div>
+          </div>
+          <span class="hero-clock"><span class="live"></span><span id="live-clock">—</span></span>
+        </div>
+        <div class="grid" id="now-grid"></div>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <h2 class="block-title">Plus tard <span class="accent">aujourd'hui</span></h2>
+          <span class="block-sub" id="later-count">— créneaux à venir</span>
+        </div>
+        <div id="later-list"></div>
+      </div>
+    </section>
+
+    <section class="view view-month">
+      <div class="month-nav">
+        <button id="prev-month" aria-label="Mois précédent">‹</button>
+        <h2 id="month-title">—</h2>
+        <span class="month-count" id="month-count">—</span>
+        <button id="next-month" aria-label="Mois suivant">›</button>
+      </div>
+      <div class="block" id="urgency-block" style="display:none">
+        <div class="block-header">
+          <h2 class="block-title"><span class="accent">Disparaît</span> à la fin du mois</h2>
+          <span class="block-sub">Dernière chance</span>
+        </div>
+        <div class="grid" id="urgency-grid"></div>
+      </div>
+      <div class="block" id="new-block" style="display:none">
+        <div class="block-header">
+          <h2 class="block-title"><span class="accent">Nouveau</span> ce mois-ci</h2>
+          <span class="block-sub">Premier passage de l'année</span>
+        </div>
+        <div class="grid" id="new-grid"></div>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <h2 class="block-title">Tout le mois</h2>
+          <span class="block-sub" id="month-grid-count">—</span>
+        </div>
+        <div class="grid" id="month-grid"></div>
+      </div>
+    </section>
+
+    <section class="view view-setup">
+      <div class="block">
+        <div class="block-header">
+          <h2 class="block-title">État de <span class="accent">départ</span></h2>
+          <span class="block-sub">Grille fidèle au jeu — coche dans le même ordre</span>
+        </div>
+        <div class="setup-bar">
+          <div class="setup-counter"><span id="setup-counter">0</span> <span class="small">/ 200</span></div>
+          <input type="search" class="setup-search" id="setup-search" placeholder="Rechercher (chevaine, papillon…)">
+          <div class="setup-actions">
+            <button class="btn primary" id="check-all">Tout cocher</button>
+            <button class="btn" id="uncheck-all">Tout décocher</button>
+            <button class="btn" id="toggle-icons">Afficher les icônes</button>
+            <button class="btn" id="export-data">↓ Export</button>
+            <button class="btn" id="import-data">↑ Import</button>
+          </div>
+        </div>
+        <div class="filters" style="margin-bottom:0.85rem">
+          <button class="chip active" data-sk="fish">Poissons<span style="margin-left:.4em;opacity:.6" id="setup-c-fish">0/80</span></button>
+          <button class="chip" data-sk="bugs">Insectes<span style="margin-left:.4em;opacity:.6" id="setup-c-bugs">0/80</span></button>
+          <button class="chip" data-sk="sea">Créatures marines<span style="margin-left:.4em;opacity:.6" id="setup-c-sea">0/40</span></button>
+        </div>
+        <div class="setup-grid-wrap">
+          <div class="setup-grid-rule">
+            <span>Ordre Critterpedia · 5 lignes × <span id="grid-cols">16</span> colonnes · défile horizontalement</span>
+            <span id="setup-progress">0 / 0</span>
+          </div>
+          <div class="setup-grid" id="setup-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Données : ACNHAPI · Hémisphère nord hardcodé · Prototype localStorage · Version 0.1
+  </footer>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">—</h3>
+    <p class="modal-msg" id="modal-msg"></p>
+    <textarea id="modal-textarea" spellcheck="false" autocomplete="off"></textarea>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-msg"></span><button id="toast-undo">Annuler</button></div>
+<input type="file" id="import-file" accept="application/json" style="display:none">
+
+<script>
+const DATA = {"fish":[{"k":"fish","i":1,"fr":"bouvière","en":"bitterling","m":[11,12,1,2,3],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":900,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/1.png","cj":1350,"sh":"Smallest (1)"},{"k":"fish","i":2,"fr":"chevaine","en":"pale chub","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/2.png","cj":300,"sh":"Smallest (1)"},{"k":"fish","i":3,"fr":"carassin","en":"crucian carp","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":160,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/3.png","cj":240,"sh":"Small (2)"},{"k":"fish","i":4,"fr":"vandoise","en":"dace","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Common","p":240,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/4.png","cj":360,"sh":"Medium (3)"},{"k":"fish","i":5,"fr":"carpe","en":"carp","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Étang","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/5.png","cj":450,"sh":"Medium (4)"},{"k":"fish","i":6,"fr":"carpe koï","en":"koi","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Étang","w":"","r":"Uncommon","p":4000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/6.png","cj":6000,"sh":"Medium (4)"},{"k":"fish","i":7,"fr":"poisson rouge","en":"goldfish","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Étang","w":"","r":"Common","p":1300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/7.png","cj":1950,"sh":"Smallest (1)"},{"k":"fish","i":8,"fr":"cyprin doré","en":"pop-eyed goldfish","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[9,10,11,12,13,14,15],"l":"Étang","w":"","r":"Common","p":1300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/8.png","cj":1950,"sh":"Smallest (1)"},{"k":"fish","i":9,"fr":"ranchu","en":"ranchu goldfish","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[9,10,11,12,13,14,15],"l":"Étang","w":"","r":"Uncommon","p":4500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/9.png","cj":6750,"sh":"Small (2)"},{"k":"fish","i":10,"fr":"fondule barré","en":"killifish","m":[4,5,6,7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Étang","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/10.png","cj":450,"sh":"Smallest (1)"},{"k":"fish","i":11,"fr":"écrevisse","en":"crawfish","m":[4,5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Étang","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/11.png","cj":300,"sh":"Small (2)"},{"k":"fish","i":12,"fr":"tortue trionyx","en":"soft-shelled turtle","m":[8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Uncommon","p":3750,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/12.png","cj":5625,"sh":"Medium (4)"},{"k":"fish","i":13,"fr":"tortue serpentine","en":"snapping turtle","m":[4,5,6,7,8,9,10],"t":[21,22,23,0,1,2,3],"l":"Rivière","w":"","r":"Common","p":5000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/13.png","cj":7500,"sh":"Large (5)"},{"k":"fish","i":14,"fr":"têtard","en":"tadpole","m":[3,4,5,6,7],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Étang","w":"","r":"Common","p":100,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/14.png","cj":150,"sh":"Smallest (1)"},{"k":"fish","i":15,"fr":"grenouille","en":"frog","m":[5,6,7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Étang","w":"","r":"Common","p":120,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/15.png","cj":180,"sh":"Small (2)"},{"k":"fish","i":16,"fr":"gobie d'eau douce","en":"freshwater goby","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/16.png","cj":600,"sh":"Small (2)"},{"k":"fish","i":17,"fr":"loche d'étang","en":"loach","m":[3,4,5],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/17.png","cj":600,"sh":"Small (2)"},{"k":"fish","i":18,"fr":"silure","en":"catfish","m":[5,6,7,8,9,10],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Étang","w":"","r":"Common","p":800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/18.png","cj":1200,"sh":"Medium (4)"},{"k":"fish","i":19,"fr":"tête-de-serpent","en":"giant snakehead","m":[6,7,8],"t":[9,10,11,12,13,14,15],"l":"Étang","w":"","r":"Rare","p":5500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/19.png","cj":8250,"sh":"Large (5)"},{"k":"fish","i":20,"fr":"crapet","en":"bluegill","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Common","p":180,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/20.png","cj":270,"sh":"Small (2)"},{"k":"fish","i":21,"fr":"perche jaune","en":"yellow perch","m":[10,11,12,1,2,3],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/21.png","cj":450,"sh":"Medium (3)"},{"k":"fish","i":22,"fr":"bar","en":"black bass","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/22.png","cj":600,"sh":"Medium (4)"},{"k":"fish","i":23,"fr":"tilapia","en":"tilapia","m":[6,7,8,9,10],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/23.png","cj":1200,"sh":"Medium (3)"},{"k":"fish","i":24,"fr":"brochet","en":"pike","m":[9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Uncommon","p":1800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/24.png","cj":2700,"sh":"Large (5)"},{"k":"fish","i":25,"fr":"éperlan","en":"pond smelt","m":[12,1,2],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/25.png","cj":600,"sh":"Small (2)"},{"k":"fish","i":26,"fr":"ayu","en":"sweetfish","m":[7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rivière","w":"","r":"Common","p":900,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/26.png","cj":1350,"sh":"Medium (3)"},{"k":"fish","i":27,"fr":"saumon masou","en":"cherry salmon","m":[3,4,5,6,9,10,11],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière (cascade)","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/27.png","cj":1500,"sh":"Medium (3)"},{"k":"fish","i":28,"fr":"omble","en":"char","m":[3,4,5,6,9,10,11],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière (cascade) & Étang","w":"","r":"Uncommon","p":3800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/28.png","cj":5700,"sh":"Medium (3)"},{"k":"fish","i":29,"fr":"truite dorée","en":"golden trout","m":[3,4,5,9,10,11],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière (cascade)","w":"","r":"Ultra-rare","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/29.png","cj":22500,"sh":"Medium (3)"},{"k":"fish","i":30,"fr":"dai yu","en":"stringfish","m":[12,1,2,3],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière (cascade)","w":"","r":"Ultra-rare","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/30.png","cj":22500,"sh":"Large (5)"},{"k":"fish","i":31,"fr":"saumon","en":"salmon","m":[9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Embouchure","w":"","r":"Common","p":700,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/31.png","cj":1050,"sh":"Medium (4)"},{"k":"fish","i":32,"fr":"saumon roi","en":"king salmon","m":[9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Embouchure","w":"","r":"Uncommon","p":1800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/32.png","cj":2700,"sh":"Largest (6)"},{"k":"fish","i":33,"fr":"crabe chinois","en":"mitten crab","m":[9,10,11],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Uncommon","p":2000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/33.png","cj":3000,"sh":"Small (2)"},{"k":"fish","i":34,"fr":"guppy","en":"guppy","m":[4,5,6,7,8,9,10,11],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Common","p":1300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/34.png","cj":1950,"sh":"Smallest (1)"},{"k":"fish","i":35,"fr":"poisson docteur","en":"nibble fish","m":[5,6,7,8,9],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Uncommon","p":1500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/35.png","cj":2250,"sh":"Smallest (1)"},{"k":"fish","i":36,"fr":"poisson-ange","en":"angelfish","m":[5,6,7,8,9,10],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Uncommon","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/36.png","cj":4500,"sh":"Small (2)"},{"k":"fish","i":37,"fr":"combattant","en":"betta","m":[5,6,7,8,9,10],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Uncommon","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/37.png","cj":3750,"sh":"Small (2)"},{"k":"fish","i":38,"fr":"néon bleu","en":"neon tetra","m":[4,5,6,7,8,9,10,11],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Common","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/38.png","cj":750,"sh":"Smallest (1)"},{"k":"fish","i":39,"fr":"poisson arc-en-ciel","en":"rainbowfish","m":[5,6,7,8,9,10],"t":[9,10,11,12,13,14,15],"l":"Rivière","w":"","r":"Common","p":800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/39.png","cj":1200,"sh":"Smallest (1)"},{"k":"fish","i":40,"fr":"piranha","en":"piranha","m":[6,7,8,9],"t":[9,10,11,12,13,14,15,21,22,23,0,1,2,3],"l":"Rivière","w":"","r":"Rare","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/40.png","cj":3750,"sh":"Small (2)"},{"k":"fish","i":41,"fr":"arowana","en":"arowana","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Rare","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/41.png","cj":15000,"sh":"Medium (4)"},{"k":"fish","i":42,"fr":"dorado","en":"dorado","m":[6,7,8,9],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"l":"Rivière","w":"","r":"Ultra-rare","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/42.png","cj":22500,"sh":"Large (5)"},{"k":"fish","i":43,"fr":"gar","en":"gar","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Étang","w":"","r":"Rare","p":6000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/43.png","cj":9000,"sh":"Large (5)"},{"k":"fish","i":44,"fr":"arapaïma","en":"arapaima","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Rivière","w":"","r":"Rare","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/44.png","cj":15000,"sh":"Largest (6)"},{"k":"fish","i":45,"fr":"bichir","en":"saddled bichir","m":[6,7,8,9],"t":[21,22,23,0,1,2,3],"l":"Rivière","w":"","r":"Uncommon","p":4000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/45.png","cj":6000,"sh":"Medium (4)"},{"k":"fish","i":46,"fr":"esturgeon","en":"sturgeon","m":[9,10,11,12,1,2,3],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Embouchure","w":"","r":"Uncommon","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/46.png","cj":15000,"sh":"Largest (6)"},{"k":"fish","i":47,"fr":"clione","en":"sea butterfly","m":[12,1,2,3],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/47.png","cj":1500,"sh":"Smallest (1)"},{"k":"fish","i":48,"fr":"hippocampe","en":"sea horse","m":[4,5,6,7,8,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":1100,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/48.png","cj":1650,"sh":"Smallest (1)"},{"k":"fish","i":49,"fr":"poisson-clown","en":"clown fish","m":[4,5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":650,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/49.png","cj":975,"sh":"Smallest (1)"},{"k":"fish","i":50,"fr":"poisson chirurgien","en":"surgeonfish","m":[4,5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/50.png","cj":1500,"sh":"Small (2)"},{"k":"fish","i":51,"fr":"poisson-papillon","en":"butterfly fish","m":[4,5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/51.png","cj":1500,"sh":"Small (2)"},{"k":"fish","i":52,"fr":"napoléon","en":"Napoleonfish","m":[7,8],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"l":"Mer","w":"","r":"Rare","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/52.png","cj":15000,"sh":"Largest (6)"},{"k":"fish","i":53,"fr":"poisson-scorpion","en":"zebra turkeyfish","m":[4,5,6,7,8,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/53.png","cj":750,"sh":"Medium (3)"},{"k":"fish","i":54,"fr":"poisson-ballon","en":"blowfish","m":[11,12,1,2],"t":[21,22,23,0,1,2,3],"l":"Mer","w":"","r":"Uncommon","p":5000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/54.png","cj":7500,"sh":"Medium (3)"},{"k":"fish","i":55,"fr":"poisson-porc-épic","en":"puffer fish","m":[7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":250,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/55.png","cj":375,"sh":"Medium (3)"},{"k":"fish","i":56,"fr":"anchois","en":"anchovy","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"l":"Mer","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/56.png","cj":300,"sh":"Small (2)"},{"k":"fish","i":57,"fr":"chinchard","en":"horse mackerel","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":150,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/57.png","cj":225,"sh":"Small (2)"},{"k":"fish","i":58,"fr":"scarus","en":"barred knifejaw","m":[3,4,5,6,7,8,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Uncommon","p":5000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/58.png","cj":7500,"sh":"Medium (3)"},{"k":"fish","i":59,"fr":"bar commun","en":"sea bass","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/59.png","cj":600,"sh":"Large (5)"},{"k":"fish","i":60,"fr":"vivaneau","en":"red snapper","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/60.png","cj":4500,"sh":"Medium (4)"},{"k":"fish","i":61,"fr":"limande","en":"dab","m":[10,11,12,1,2,3,4],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/61.png","cj":450,"sh":"Medium (3)"},{"k":"fish","i":62,"fr":"cardeau","en":"olive flounder","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/62.png","cj":1200,"sh":"Large (5)"},{"k":"fish","i":63,"fr":"calmar","en":"squid","m":[12,1,2,3,4,5,6,7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/63.png","cj":750,"sh":"Medium (3)"},{"k":"fish","i":64,"fr":"murène","en":"moray eel","m":[8,9,10],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Uncommon","p":2000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/64.png","cj":3000,"sh":"Narrow"},{"k":"fish","i":65,"fr":"murène ruban bleue","en":"ribbon eel","m":[6,7,8,9,10],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Common","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/65.png","cj":900,"sh":"Narrow"},{"k":"fish","i":66,"fr":"thon","en":"tuna","m":[11,12,1,2,3,4],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Ponton","w":"","r":"Rare","p":7000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/66.png","cj":10500,"sh":"Largest (6)"},{"k":"fish","i":67,"fr":"marlin bleu","en":"blue marlin","m":[11,12,1,2,3,4,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Ponton","w":"","r":"Rare","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/67.png","cj":15000,"sh":"Largest (6)"},{"k":"fish","i":68,"fr":"carangue grosse tête","en":"giant trevally","m":[5,6,7,8,9,10],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Ponton","w":"","r":"Uncommon","p":4500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/68.png","cj":6750,"sh":"Large (5)"},{"k":"fish","i":69,"fr":"coryphène","en":"mahi-mahi","m":[5,6,7,8,9,10],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Ponton","w":"","r":"Rare","p":6000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/69.png","cj":9000,"sh":"Large (5)"},{"k":"fish","i":70,"fr":"lune de mer","en":"ocean sunfish","m":[7,8,9],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"l":"Mer","w":"","r":"Uncommon","p":4000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/70.png","cj":6000,"sh":"Largest with fin (6)"},{"k":"fish","i":71,"fr":"raie","en":"ray","m":[8,9,10,11],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"l":"Mer","w":"","r":"Uncommon","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/71.png","cj":4500,"sh":"Large (5)"},{"k":"fish","i":72,"fr":"requin scie","en":"saw shark","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Mer","w":"","r":"Rare","p":12000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/72.png","cj":18000,"sh":"Largest with fin (6)"},{"k":"fish","i":73,"fr":"requin marteau","en":"hammerhead shark","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Mer","w":"","r":"Uncommon","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/73.png","cj":12000,"sh":"Largest with fin (6)"},{"k":"fish","i":74,"fr":"grand requin blanc","en":"great white shark","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Mer","w":"","r":"Rare","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/74.png","cj":22500,"sh":"Largest with fin (6)"},{"k":"fish","i":75,"fr":"requin-baleine","en":"whale shark","m":[6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Rare","p":13000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/75.png","cj":19500,"sh":"Largest with fin (6)"},{"k":"fish","i":76,"fr":"rémora rayé","en":"suckerfish","m":[6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Uncommon","p":1500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/76.png","cj":2250,"sh":"Medium with fin (4)"},{"k":"fish","i":77,"fr":"poisson lanterne","en":"football fish","m":[11,12,1,2,3],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"Mer","w":"","r":"Uncommon","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/77.png","cj":3750,"sh":"Medium (4)"},{"k":"fish","i":78,"fr":"poisson-ruban","en":"oarfish","m":[12,1,2,3,4,5],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"","r":"Rare","p":9000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/78.png","cj":13500,"sh":"Largest (6)"},{"k":"fish","i":79,"fr":"macropinna","en":"barreleye","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[21,22,23,0,1,2,3],"l":"Mer","w":"","r":"Ultra-rare","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/79.png","cj":22500,"sh":"Small (2)"},{"k":"fish","i":80,"fr":"cœlacanthe","en":"coelacanth","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Mer","w":"rain","r":"Ultra-rare","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/fish/80.png","cj":22500,"sh":"Largest (6)"}],"bugs":[{"k":"bugs","i":1,"fr":"piéride de la rave","en":"common butterfly","m":[9,10,11,12,1,2,3,4,5,6],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Common","p":160,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/1.png","fk":240},{"k":"bugs","i":2,"fr":"citrin","en":"yellow butterfly","m":[3,4,5,6,9,10],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Common","p":160,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/2.png","fk":240},{"k":"bugs","i":3,"fr":"machaon","en":"tiger butterfly","m":[3,4,5,6,7,8,9],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Common","p":240,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/3.png","fk":360},{"k":"bugs","i":4,"fr":"papilio bianor","en":"peacock butterfly","m":[3,4,5,6],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"l":"Vol (fleurs hybrides)","w":"","r":"Uncommon","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/4.png","fk":3750},{"k":"bugs","i":5,"fr":"graphium sarpedon","en":"common bluebottle","m":[4,5,6,7,8],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/5.png","fk":450},{"k":"bugs","i":6,"fr":"grand planeur","en":"paper kite butterfly","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/6.png","fk":1500},{"k":"bugs","i":7,"fr":"sasakia charonda","en":"great purple emperor","m":[5,6,7,8],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Rare","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/7.png","fk":4500},{"k":"bugs","i":8,"fr":"monarque","en":"monarch butterfly","m":[9,10,11],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16],"l":"En vol","w":"","r":"Common","p":140,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/8.png","fk":210},{"k":"bugs","i":9,"fr":"morpho bleu","en":"emperor butterfly","m":[6,7,8,9,12,1,2,3],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"En vol","w":"","r":"Uncommon","p":4000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/9.png","fk":6000},{"k":"bugs","i":10,"fr":"agrias","en":"agrias butterfly","m":[4,5,6,7,8,9],"t":[8,9,10,11,12,13,14,15,16],"l":"En vol","w":"","r":"Uncommon","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/10.png","fk":4500},{"k":"bugs","i":11,"fr":"troides brookiana","en":"Rajah Brooke's birdwing","m":[4,5,6,7,8,9,12,1,2],"t":[8,9,10,11,12,13,14,15,16],"l":"En vol","w":"","r":"Uncommon","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/11.png","fk":3750},{"k":"bugs","i":12,"fr":"troides alexandrae","en":"Queen Alexandra's birdwing","m":[5,6,7,8,9],"t":[8,9,10,11,12,13,14,15],"l":"En vol","w":"","r":"Rare","p":4000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/12.png","fk":6000},{"k":"bugs","i":13,"fr":"papillon de nuit","en":"moth","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[19,20,21,22,23,0,1,2,3],"l":"Vol (lampes)","w":"","r":"Common","p":130,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/13.png","fk":195},{"k":"bugs","i":14,"fr":"attacus Atlas","en":"Atlas moth","m":[4,5,6,7,8,9],"t":[19,20,21,22,23,0,1,2,3],"l":"Sur arbres","w":"","r":"Uncommon","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/14.png","fk":4500},{"k":"bugs","i":15,"fr":"chrysiridia rhipheus","en":"Madagascan sunset moth","m":[4,5,6,7,8,9],"t":[8,9,10,11,12,13,14,15],"l":"En vol","w":"","r":"Uncommon","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/15.png","fk":3750},{"k":"bugs","i":16,"fr":"acrida cinerea","en":"long locust","m":[4,5,6,7,8,9,10,11],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"Au sol","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/16.png","fk":300},{"k":"bugs","i":17,"fr":"criquet pèlerin","en":"migratory locust","m":[8,9,10,11],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"Au sol","w":"","r":"Uncommon","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/17.png","fk":900},{"k":"bugs","i":18,"fr":"criquet","en":"rice grasshopper","m":[8,9,10,11],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"Au sol","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/18.png","fk":600},{"k":"bugs","i":19,"fr":"sauterelle","en":"grasshopper","m":[7,8,9],"t":[8,9,10,11,12,13,14,15,16],"l":"Au sol","w":"","r":"Common","p":160,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/19.png","fk":240},{"k":"bugs","i":20,"fr":"grillon des prés","en":"cricket","m":[9,10,11],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Au sol","w":"","r":"Common","p":130,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/20.png","fk":195},{"k":"bugs","i":21,"fr":"grillon du Midi","en":"bell cricket","m":[9,10],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Au sol","w":"","r":"Common","p":430,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/21.png","fk":645},{"k":"bugs","i":22,"fr":"mante religieuse","en":"mantis","m":[3,4,5,6,7,8,9,10,11],"t":[8,9,10,11,12,13,14,15,16],"l":"Sur fleurs","w":"","r":"Common","p":430,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/22.png","fk":645},{"k":"bugs","i":23,"fr":"mante orchidée","en":"orchid mantis","m":[3,4,5,6,7,8,9,10,11],"t":[8,9,10,11,12,13,14,15,16],"l":"Fleurs blanches","w":"","r":"Uncommon","p":2400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/23.png","fk":3600},{"k":"bugs","i":24,"fr":"abeille naine","en":"honeybee","m":[3,4,5,6,7],"t":[8,9,10,11,12,13,14,15,16],"l":"En vol","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/24.png","fk":300},{"k":"bugs","i":25,"fr":"guêpe","en":"wasp","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Secouer arbres","w":"","r":"Common","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/25.png","fk":3750},{"k":"bugs","i":26,"fr":"cigale cercope","en":"brown cicada","m":[7,8],"t":[8,9,10,11,12,13,14,15,16],"l":"Sur arbres","w":"","r":"Common","p":250,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/26.png","fk":375},{"k":"bugs","i":27,"fr":"cigale hyalessa","en":"robust cicada","m":[7,8],"t":[8,9,10,11,12,13,14,15,16],"l":"Sur arbres","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/27.png","fk":450},{"k":"bugs","i":28,"fr":"cigale géante","en":"giant cicada","m":[7,8],"t":[8,9,10,11,12,13,14,15,16],"l":"Sur arbres","w":"","r":"Uncommon","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/28.png","fk":750},{"k":"bugs","i":29,"fr":"cigale cicadelle","en":"walker cicada","m":[8,9],"t":[8,9,10,11,12,13,14,15,16],"l":"Sur arbres","w":"","r":"Common","p":400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/29.png","fk":600},{"k":"bugs","i":30,"fr":"cigale higurashi","en":"evening cicada","m":[7,8],"t":[4,5,6,7,16,17,18],"l":"Sur arbres","w":"","r":"Common","p":550,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/30.png","fk":825},{"k":"bugs","i":31,"fr":"mue de cigale","en":"cicada shell","m":[7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur arbres","w":"","r":"Rare","p":10,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/31.png","fk":15},{"k":"bugs","i":32,"fr":"sympetrum","en":"red dragonfly","m":[9,10],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"En vol","w":"","r":"Common","p":180,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/32.png","fk":270},{"k":"bugs","i":33,"fr":"anax napolitain","en":"darner dragonfly","m":[4,5,6,7,8,9,10],"t":[8,9,10,11,12,13,14,15,16],"l":"En vol","w":"","r":"Common","p":230,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/33.png","fk":345},{"k":"bugs","i":34,"fr":"cordulégastre","en":"banded dragonfly","m":[5,6,7,8,9,10],"t":[8,9,10,11,12,13,14,15,16],"l":"En vol","w":"","r":"Rare","p":4500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/34.png","fk":6750},{"k":"bugs","i":35,"fr":"demoiselle","en":"damselfly","m":[11,12,1,2],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"En vol","w":"","r":"Common","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/35.png","fk":750},{"k":"bugs","i":36,"fr":"luciole","en":"firefly","m":[6],"t":[19,20,21,22,23,0,1,2,3],"l":"Vol (près de l'eau)","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/36.png","fk":450},{"k":"bugs","i":37,"fr":"taupe-grillon","en":"mole cricket","m":[11,12,1,2,3,4,5],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sous terre","w":"","r":"Common","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/37.png","fk":750},{"k":"bugs","i":38,"fr":"patineur","en":"pondskater","m":[5,6,7,8,9],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"Étangs et rivières","w":"","r":"Common","p":130,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/38.png","fk":195},{"k":"bugs","i":39,"fr":"dytique","en":"diving beetle","m":[5,6,7,8,9],"t":[8,9,10,11,12,13,14,15,16,17,18],"l":"Étangs et rivières","w":"","r":"Common","p":800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/39.png","fk":1200},{"k":"bugs","i":40,"fr":"punaise d'eau géante","en":"giant water bug","m":[4,5,6,7,8,9],"t":[19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Étangs et rivières","w":"","r":"Rare","p":2000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/40.png","fk":3000},{"k":"bugs","i":41,"fr":"punaise","en":"stinkbug","m":[3,4,5,6,7,8,9,10],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur fleurs","w":"","r":"Common","p":120,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/41.png","fk":180},{"k":"bugs","i":42,"fr":"catacanthus","en":"man-faced stink bug","m":[3,4,5,6,7,8,9,10],"t":[19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur fleurs","w":"","r":"Uncommon","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/42.png","fk":1500},{"k":"bugs","i":43,"fr":"coccinelle","en":"ladybug","m":[3,4,5,6,10],"t":[8,9,10,11,12,13,14,15,16],"l":"Sur fleurs","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/43.png","fk":300},{"k":"bugs","i":44,"fr":"cicindèle","en":"tiger beetle","m":[2,3,4,5,6,7,8,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Au sol","w":"","r":"Uncommon","p":1500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/44.png","fk":2250},{"k":"bugs","i":45,"fr":"bupreste","en":"jewel beetle","m":[4,5,6,7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur souches","w":"","r":"Uncommon","p":2400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/45.png","fk":3600},{"k":"bugs","i":46,"fr":"mormolyce","en":"violin beetle","m":[5,6,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur souches","w":"","r":"Common","p":450,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/46.png","fk":675},{"k":"bugs","i":47,"fr":"capricorne des agrumes","en":"citrus long-horned beetle","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur souches","w":"","r":"Common","p":350,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/47.png","fk":525},{"k":"bugs","i":48,"fr":"rosalia batesi","en":"rosalia batesi beetle","m":[5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur souches","w":"","r":"Uncommon","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/48.png","fk":4500},{"k":"bugs","i":49,"fr":"charançon bleu","en":"blue weevil beetle","m":[7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur cocotiers","w":"","r":"Common","p":800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/49.png","fk":1200},{"k":"bugs","i":50,"fr":"bousier","en":"dung beetle","m":[12,1,2],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Au sol","w":"","r":"Common","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/50.png","fk":4500},{"k":"bugs","i":51,"fr":"geotrupidae","en":"earth-boring dung beetle","m":[7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Au sol","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/51.png","fk":450},{"k":"bugs","i":52,"fr":"scarabée","en":"scarab beetle","m":[7,8],"t":[23,0,1,2,3,4,5,6,7],"l":"Sur arbres","w":"","r":"Rare","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/52.png","fk":15000},{"k":"bugs","i":53,"fr":"pseudotorynorrhina","en":"drone beetle","m":[6,7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur arbres","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/53.png","fk":300},{"k":"bugs","i":54,"fr":"scarabée Goliath","en":"goliath beetle","m":[6,7,8,9],"t":[0,1,2,3,4,5,6,7,17,18,19,20,21,22,23],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/54.png","fk":12000},{"k":"bugs","i":55,"fr":"lucane inclinatus","en":"saw stag","m":[7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur arbres","w":"","r":"Common","p":2000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/55.png","fk":3000},{"k":"bugs","i":56,"fr":"lucane miyama","en":"miyama stag","m":[7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur arbres","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/56.png","fk":1500},{"k":"bugs","i":57,"fr":"lucane cerf-volant","en":"giant stag","m":[7,8],"t":[23,0,1,2,3,4,5,6,7],"l":"Sur arbres","w":"","r":"Rare","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/57.png","fk":15000},{"k":"bugs","i":58,"fr":"lucane copris irisé","en":"rainbow stag","m":[6,7,8,9],"t":[19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur arbres","w":"","r":"Rare","p":6000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/58.png","fk":9000},{"k":"bugs","i":59,"fr":"lucane cyclommatus","en":"cyclommatus stag","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/59.png","fk":12000},{"k":"bugs","i":60,"fr":"lucane lamprima","en":"golden stag","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":12000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/60.png","fk":18000},{"k":"bugs","i":61,"fr":"lucane girafe","en":"giraffe stag","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":12000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/61.png","fk":18000},{"k":"bugs","i":62,"fr":"scarabée kabuto","en":"horned dynastid","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur arbres","w":"","r":"Common","p":1350,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/62.png","fk":2025},{"k":"bugs","i":63,"fr":"scarabée Atlas","en":"horned atlas","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/63.png","fk":12000},{"k":"bugs","i":64,"fr":"scarabée éléphant","en":"horned elephant","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/64.png","fk":12000},{"k":"bugs","i":65,"fr":"scarabée Hercule","en":"horned hercules","m":[7,8],"t":[17,18,19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Sur cocotiers","w":"","r":"Ultra-rare","p":12000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/65.png","fk":18000},{"k":"bugs","i":66,"fr":"phasme","en":"walking stick","m":[7,8,9,10,11],"t":[4,5,6,7,17,18],"l":"Sur arbres","w":"","r":"Uncommon","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/66.png","fk":900},{"k":"bugs","i":67,"fr":"phyllie","en":"walking leaf","m":[7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sous arbres","w":"","r":"Uncommon","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/67.png","fk":900},{"k":"bugs","i":68,"fr":"psyché","en":"bagworm","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Secouer arbres","w":"","r":"Common","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/68.png","fk":900},{"k":"bugs","i":69,"fr":"fourmi","en":"ant","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Nourriture pourrie","w":"","r":"Common","p":80,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/69.png","fk":120},{"k":"bugs","i":70,"fr":"bernard-l'ermite","en":"hermit crab","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Plage","w":"","r":"Common","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/70.png","fk":1500},{"k":"bugs","i":71,"fr":"ligie","en":"wharf roach","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rochers de plage","w":"","r":"Common","p":200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/71.png","fk":300},{"k":"bugs","i":72,"fr":"mouche","en":"fly","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Près déchets","w":"","r":"Common","p":60,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/72.png","fk":90},{"k":"bugs","i":73,"fr":"moustique","en":"mosquito","m":[6,7,8,9],"t":[17,18,19,20,21,22,23,0,1,2,3],"l":"En vol","w":"","r":"Common","p":130,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/73.png","fk":195},{"k":"bugs","i":74,"fr":"puce","en":"flea","m":[4,5,6,7,8,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Sur villageois","w":"","r":"Common","p":70,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/74.png","fk":105},{"k":"bugs","i":75,"fr":"escargot","en":"snail","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"Rochers et buissons","w":"rain","r":"Common","p":250,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/75.png","fk":375},{"k":"bugs","i":76,"fr":"cloporte","en":"pill bug","m":[9,10,11,12,1,2,3,4,5,6],"t":[23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"l":"Frapper rochers","w":"","r":"Common","p":250,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/76.png","fk":375},{"k":"bugs","i":77,"fr":"mille-pattes","en":"centipede","m":[9,10,11,12,1,2,3,4,5,6],"t":[16,17,18,19,20,21,22],"l":"Frapper rochers","w":"","r":"Common","p":300,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/77.png","fk":450},{"k":"bugs","i":78,"fr":"araignée","en":"spider","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[19,20,21,22,23,0,1,2,3,4,5,6,7],"l":"Secouer arbres","w":"","r":"Common","p":480,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/78.png","fk":720},{"k":"bugs","i":79,"fr":"tarentule","en":"tarantula","m":[11,12,1,2,3,4],"t":[19,20,21,22,23,0,1,2,3],"l":"Au sol","w":"","r":"Common","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/79.png","fk":12000},{"k":"bugs","i":80,"fr":"scorpion","en":"scorpion","m":[5,6,7,8,9,10],"t":[19,20,21,22,23,0,1,2,3],"l":"Au sol","w":"","r":"Common","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/bugs/80.png","fk":12000}],"sea":[{"k":"sea","i":1,"fr":"wakame","en":"seaweed","m":[10,11,12,1,2,3,4,5,6,7],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/1.png","sh":"Large","sp":"Stationary"},{"k":"sea","i":2,"fr":"algue raisin de mer","en":"sea grapes","m":[6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":900,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/2.png","sh":"Small","sp":"Stationary"},{"k":"sea","i":3,"fr":"concombre de mer","en":"sea cucumber","m":[11,12,1,2,3,4],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/3.png","sh":"Medium","sp":"Very slow"},{"k":"sea","i":4,"fr":"cochon de mer","en":"sea pig","m":[11,12,1,2],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/4.png","sh":"Small","sp":"Very fast"},{"k":"sea","i":5,"fr":"étoile de mer","en":"sea star","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/5.png","sh":"Small","sp":"Very slow"},{"k":"sea","i":6,"fr":"oursin","en":"sea urchin","m":[5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1700,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/6.png","sh":"Small","sp":"Slow"},{"k":"sea","i":7,"fr":"oursin crayon","en":"slate pencil urchin","m":[5,6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":2000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/7.png","sh":"Medium","sp":"Medium"},{"k":"sea","i":8,"fr":"anémone de mer","en":"sea anemone","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/8.png","sh":"Large","sp":"Stationary"},{"k":"sea","i":9,"fr":"méduse lune","en":"moon jellyfish","m":[7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/9.png","sh":"Small","sp":"Very slow"},{"k":"sea","i":10,"fr":"limace de mer","en":"sea slug","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/10.png","sh":"Smallest","sp":"Very slow"},{"k":"sea","i":11,"fr":"huître perlière","en":"pearl oyster","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":2800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/11.png","sh":"Small","sp":"Medium"},{"k":"sea","i":12,"fr":"moule","en":"mussel","m":[6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/12.png","sh":"Small","sp":"Slow"},{"k":"sea","i":13,"fr":"huître","en":"oyster","m":[9,10,11,12,1,2],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1100,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/13.png","sh":"Small","sp":"Slow"},{"k":"sea","i":14,"fr":"pétoncle","en":"scallop","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/14.png","sh":"Medium","sp":"Slow"},{"k":"sea","i":15,"fr":"bulot","en":"whelk","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/15.png","sh":"Small","sp":"Slow"},{"k":"sea","i":16,"fr":"turbo","en":"turban shell","m":[3,4,5,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/16.png","sh":"Small","sp":"Slow"},{"k":"sea","i":17,"fr":"ormeau","en":"abalone","m":[6,7,8,9,10,11,12,1],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":2000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/17.png","sh":"Medium","sp":"Medium"},{"k":"sea","i":18,"fr":"bénitier colossal","en":"gigas giant clam","m":[5,6,7,8,9],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":15000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/18.png","sh":"Largest","sp":"Very fast"},{"k":"sea","i":19,"fr":"nautile","en":"chambered nautilus","m":[3,4,5,6,9,10,11],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":1800,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/19.png","sh":"Medium","sp":"Medium"},{"k":"sea","i":20,"fr":"poulpe","en":"octopus","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/20.png","sh":"Medium","sp":"Slow"},{"k":"sea","i":21,"fr":"pieuvre parapluie","en":"umbrella octopus","m":[3,4,5,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":6000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/21.png","sh":"Small","sp":"Fast"},{"k":"sea","i":22,"fr":"vampire des abysses","en":"vampire squid","m":[5,6,7,8],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":10000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/22.png","sh":"Medium","sp":"Very fast"},{"k":"sea","i":23,"fr":"calmar luciole","en":"firefly squid","m":[3,4,5,6],"t":[21,22,23,0,1,2,3],"l":"","w":"","r":"","p":1400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/23.png","sh":"Smallest","sp":"Slow"},{"k":"sea","i":24,"fr":"crabe gazami","en":"gazami crab","m":[6,7,8,9,10,11],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":2200,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/24.png","sh":"Medium","sp":"Medium"},{"k":"sea","i":25,"fr":"crabe de Dungeness","en":"Dungeness crab","m":[11,12,1,2,3,4,5],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1900,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/25.png","sh":"Medium","sp":"Medium"},{"k":"sea","i":26,"fr":"crabe des neiges","en":"snow crab","m":[11,12,1,2,3,4],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":6000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/26.png","sh":"Large","sp":"Fast"},{"k":"sea","i":27,"fr":"crabe royal","en":"red king crab","m":[11,12,1,2,3],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":8000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/27.png","sh":"Large","sp":"Very fast"},{"k":"sea","i":28,"fr":"balane","en":"acorn barnacle","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":600,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/28.png","sh":"Smallest","sp":"Stationary"},{"k":"sea","i":29,"fr":"crabe-araignée géant","en":"spider crab","m":[3,4],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":12000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/29.png","sh":"Largest","sp":"Very fast"},{"k":"sea","i":30,"fr":"crevette tigrée","en":"tiger prawn","m":[6,7,8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":3000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/30.png","sh":"Small","sp":"Medium"},{"k":"sea","i":31,"fr":"crevette nordique","en":"sweet shrimp","m":[9,10,11,12,1,2],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":1400,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/31.png","sh":"Small","sp":"Slow"},{"k":"sea","i":32,"fr":"crevette-mante","en":"mantis shrimp","m":[1,2,3,4,5,6,7,8,9,10,11,12],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/32.png","sh":"Small","sp":"Medium"},{"k":"sea","i":33,"fr":"langouste","en":"spiny lobster","m":[10,11,12],"t":[21,22,23,0,1,2,3],"l":"","w":"","r":"","p":5000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/33.png","sh":"Large","sp":"Fast"},{"k":"sea","i":34,"fr":"homard","en":"lobster","m":[12,1,4,5,6],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":4500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/34.png","sh":"Large","sp":"Fast"},{"k":"sea","i":35,"fr":"bathynome géant","en":"giant isopod","m":[7,8,9,10],"t":[9,10,11,12,13,14,15,21,22,23,0,1,2,3],"l":"","w":"","r":"","p":12000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/35.png","sh":"Medium","sp":"Very fast"},{"k":"sea","i":36,"fr":"limule","en":"horseshoe crab","m":[7,8,9],"t":[21,22,23,0,1,2,3],"l":"","w":"","r":"","p":2500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/36.png","sh":"Medium","sp":"Medium"},{"k":"sea","i":37,"fr":"halocynthia roretzi","en":"sea pineapple","m":[4,5,6,7,8],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":1500,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/37.png","sh":"Small","sp":"Slow"},{"k":"sea","i":38,"fr":"anguille de jardin","en":"spotted garden eel","m":[5,6,7,8,9,10],"t":[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"l":"","w":"","r":"","p":1100,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/38.png","sh":"Small","sp":"Slow"},{"k":"sea","i":39,"fr":"ver plat","en":"flatworm","m":[8,9],"t":[16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8],"l":"","w":"","r":"","p":700,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/39.png","sh":"Smallest","sp":"Very slow"},{"k":"sea","i":40,"fr":"corbeille de Vénus","en":"Venus' flower basket","m":[10,11,12,1,2],"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"l":"","w":"","r":"","p":5000,"ic":"https://raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/sea/40.png","sh":"Medium","sp":"Fast"}]};
+
+const MONTHS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const MONTHS_FR_SHORT = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+const DAYS_FR = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const KIND_LABEL = { fish: 'Poisson', bugs: 'Insecte', sea: 'Marin' };
+const KIND_EMOJI = { fish: '🐟', bugs: '🦋', sea: '🐙' };
+
+const STORAGE_KEY = 'acnh-bebetopedia-v1';
+const VIEW_STATE_KEY = 'acnh-view-state-v1';
+
+let state = loadState();
+let viewState = loadViewState();
+
+let currentView = 'today';
+let viewMonth = new Date().getMonth() + 1; // 1-12 for "Ce mois" view
+let filterKind = 'all';
+let filterCaught = false;
+let filterRain = false;
+let setupKind = 'fish';
+let lastUndo = null; // {kind, id, prevValue}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { caught: { fish: {}, bugs: {}, sea: {} } };
+}
+function loadViewState() {
+  try {
+    const raw = localStorage.getItem(VIEW_STATE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {};
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function isCaught(kind, id) { return state.caught[kind] && state.caught[kind][id] !== undefined; }
+function totalCaught() {
+  return ['fish','bugs','sea'].reduce((sum, k) => sum + Object.keys(state.caught[k] || {}).length, 0);
+}
+
+function toggleCaught(kind, id, recordUndo = true) {
+  const wasCaught = isCaught(kind, id);
+  if (wasCaught) {
+    if (recordUndo) lastUndo = { kind, id, prev: state.caught[kind][id] };
+    delete state.caught[kind][id];
+  } else {
+    if (recordUndo) lastUndo = { kind, id, prev: undefined };
+    state.caught[kind][id] = new Date().toISOString().slice(0, 10);
+  }
+  saveState();
+  renderAll();
+  return wasCaught;
+}
+
+function undo() {
+  if (!lastUndo) return;
+  const { kind, id, prev } = lastUndo;
+  if (prev === undefined) delete state.caught[kind][id];
+  else state.caught[kind][id] = prev;
+  lastUndo = null;
+  saveState();
+  renderAll();
+  hideToast();
+}
+
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-msg');
+const toastUndo = document.getElementById('toast-undo');
+let toastTimer = null;
+function showToast(msg) {
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4000);
+}
+function hideToast() { toast.classList.remove('show'); }
+toastUndo.addEventListener('click', undo);
+
+function getCritter(kind, id) {
+  return DATA[kind].find(c => c.i === id);
+}
+
+function disappearsThisMonth(critter, month) {
+  // Appears this month but not next
+  if (!critter.m.includes(month)) return false;
+  const next = month === 12 ? 1 : month + 1;
+  return !critter.m.includes(next);
+}
+function newThisMonth(critter, month) {
+  // Appears this month but not previous
+  if (!critter.m.includes(month)) return false;
+  const prev = month === 1 ? 12 : month - 1;
+  return !critter.m.includes(prev);
+}
+
+function critterCard(c, opts = {}) {
+  const caught = isCaught(c.k, c.i);
+  const cur = new Date().getMonth() + 1;
+  const monthsHtml = Array.from({length: 12}, (_, i) => {
+    const m = i + 1;
+    const cls = c.m.includes(m) ? (m === cur ? 'on cur' : 'on') : '';
+    return `<span class="${cls}"></span>`;
+  }).join('');
+
+  const badges = [];
+  if (opts.showKind) badges.push(`<span class="badge kind-${c.k}">${KIND_LABEL[c.k]}</span>`);
+  if (opts.urgent) badges.push('<span class="badge urgent">Disparaît bientôt</span>');
+  if (opts.fresh) badges.push('<span class="badge new">Nouveau</span>');
+  if (c.w === 'rain') badges.push('<span class="badge rain">🌧 Pluie</span>');
+
+  const lieuRow = c.l ? `<div class="row">📍 ${c.l}</div>` : '';
+  const ombreRow = (c.k === 'fish' || c.k === 'sea') && c.sh ? `<div class="row">⬛ Ombre ${c.sh}</div>` : '';
+  const priceRow = `<div class="row">💰 ${c.p.toLocaleString('fr-FR')} ⓑ</div>`;
+
+  return `
+    <article class="critter" data-caught="${caught ? 1 : 0}" data-kind="${c.k}" data-id="${c.i}">
+      <div class="critter-icon-wrap">
+        <img class="critter-icon" loading="lazy" src="${c.ic}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="critter-fallback" style="display:none">${KIND_EMOJI[c.k]}</span>
+      </div>
+      ${badges.length ? `<div class="critter-badges">${badges.join('')}</div>` : ''}
+      <h3 class="critter-name">${c.fr}</h3>
+      <div class="critter-en">${c.en}</div>
+      <div class="critter-meta">
+        ${lieuRow}
+        ${ombreRow}
+        ${priceRow}
+      </div>
+      <div class="month-strip">${monthsHtml}</div>
+    </article>
+  `;
+}
+
+function passesFilters(c) {
+  if (filterKind !== 'all' && c.k !== filterKind) return false;
+  if (filterCaught && isCaught(c.k, c.i)) return false;
+  if (filterRain && c.w !== 'rain') return false;
+  return true;
+}
+
+function allCritters() {
+  return [...DATA.fish, ...DATA.bugs, ...DATA.sea];
+}
+
+function renderToday() {
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const hour = now.getHours();
+
+  // NOW grid
+  const nowItems = allCritters().filter(c =>
+    c.m.includes(month) && c.t.includes(hour) && passesFilters(c)
+  );
+  // Sort: not caught first, then alpha
+  nowItems.sort((a, b) => {
+    const ac = isCaught(a.k, a.i) ? 1 : 0;
+    const bc = isCaught(b.k, b.i) ? 1 : 0;
+    if (ac !== bc) return ac - bc;
+    return a.fr.localeCompare(b.fr, 'fr');
+  });
+  const nowEl = document.getElementById('now-grid');
+  if (nowItems.length === 0) {
+    nowEl.innerHTML = '<div class="empty">Rien à attraper à cette heure-ci avec les filtres actuels.</div>';
+  } else {
+    nowEl.innerHTML = nowItems.map(c => critterCard(c, {
+      showKind: true,
+      urgent: disappearsThisMonth(c, month),
+    })).join('');
+  }
+
+  // Later today: group by next available hour
+  const later = {};
+  for (const c of allCritters()) {
+    if (!c.m.includes(month)) continue;
+    if (!passesFilters(c)) continue;
+    if (c.t.includes(hour)) continue; // available now, skip
+    // Find next hour today (until 23) when it appears
+    for (let h = hour + 1; h < 24; h++) {
+      if (c.t.includes(h)) {
+        // Check if it was already available the previous hour (same critter window)
+        // We want only the START hour of an availability window starting later than now
+        if (!c.t.includes(h - 1) || h === hour + 1) {
+          if (!later[h]) later[h] = [];
+          later[h].push(c);
+          break;
+        }
+      }
+    }
+  }
+  const laterHours = Object.keys(later).map(Number).sort((a, b) => a - b);
+  const laterEl = document.getElementById('later-list');
+  document.getElementById('later-count').textContent =
+    laterHours.length ? `${laterHours.length} créneau${laterHours.length>1?'x':''} à venir` : 'Plus de créneaux';
+  if (laterHours.length === 0) {
+    laterEl.innerHTML = '<div class="empty">Plus rien de nouveau d\'ici minuit.</div>';
+  } else {
+    laterEl.innerHTML = laterHours.map(h => {
+      const items = later[h].sort((a, b) => {
+        const ac = isCaught(a.k, a.i) ? 1 : 0;
+        const bc = isCaught(b.k, b.i) ? 1 : 0;
+        if (ac !== bc) return ac - bc;
+        return a.fr.localeCompare(b.fr, 'fr');
+      });
+      return `
+        <div class="later-section">
+          <div class="later-hour"><span>À partir de <span class="h-time">${String(h).padStart(2,'0')}h</span></span><span class="h-count">${items.length} bestiole${items.length>1?'s':''}</span></div>
+          <div class="grid">${items.map(c => critterCard(c, { showKind: true, urgent: disappearsThisMonth(c, month) })).join('')}</div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function renderMonth() {
+  const month = viewMonth;
+  document.getElementById('month-title').textContent = MONTHS_FR[month - 1];
+
+  const items = allCritters().filter(c => c.m.includes(month) && passesFilters(c));
+  document.getElementById('month-count').textContent = `${items.length} disponibles`;
+
+  const urgent = items.filter(c => disappearsThisMonth(c, month));
+  const fresh = items.filter(c => newThisMonth(c, month));
+
+  const urgEl = document.getElementById('urgency-block');
+  if (urgent.length > 0) {
+    urgEl.style.display = '';
+    urgEl.querySelector('#urgency-grid').innerHTML = urgent
+      .sort((a,b) => (isCaught(a.k,a.i)?1:0) - (isCaught(b.k,b.i)?1:0))
+      .map(c => critterCard(c, { showKind: true, urgent: true })).join('');
+  } else { urgEl.style.display = 'none'; }
+
+  const newEl = document.getElementById('new-block');
+  if (fresh.length > 0) {
+    newEl.style.display = '';
+    newEl.querySelector('#new-grid').innerHTML = fresh
+      .sort((a,b) => (isCaught(a.k,a.i)?1:0) - (isCaught(b.k,b.i)?1:0))
+      .map(c => critterCard(c, { showKind: true, fresh: true })).join('');
+  } else { newEl.style.display = 'none'; }
+
+  const sorted = [...items].sort((a, b) => {
+    const ac = isCaught(a.k, a.i) ? 1 : 0;
+    const bc = isCaught(b.k, b.i) ? 1 : 0;
+    if (ac !== bc) return ac - bc;
+    if (a.k !== b.k) return a.k.localeCompare(b.k);
+    return a.fr.localeCompare(b.fr, 'fr');
+  });
+  document.getElementById('month-grid-count').textContent = `${sorted.length} entrées`;
+  document.getElementById('month-grid').innerHTML = sorted.map(c => critterCard(c, { showKind: true })).join('') ||
+    '<div class="empty">Aucune bestiole avec ces filtres.</div>';
+}
+
+function renderSetup() {
+  const items = DATA[setupKind]; // already sorted by Critterpedia ID
+  const search = (document.getElementById('setup-search')?.value || '').toLowerCase().trim();
+  const cols = [];
+  for (let i = 0; i < items.length; i += 5) {
+    cols.push(items.slice(i, i + 5));
+  }
+  const cells = cols.map(col => `
+    <div class="setup-col">
+      ${col.map(c => {
+        const caught = isCaught(c.k, c.i);
+        const hit = search && (c.fr.toLowerCase().includes(search) || c.en.toLowerCase().includes(search));
+        return `
+          <div class="cell ${hit ? 'hit' : ''}" data-caught="${caught?1:0}" data-kind="${c.k}" data-id="${c.i}" title="#${c.i} · ${c.fr}">
+            <span class="num">#${String(c.i).padStart(2,'0')}</span>
+            <div class="icon">
+              <img loading="lazy" src="${c.ic}" alt="" onerror="this.style.opacity=0">
+            </div>
+            <div class="nm">${c.fr}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+  document.getElementById('setup-grid').innerHTML = cells;
+  document.getElementById('grid-cols').textContent = cols.length;
+  const caughtInKind = Object.keys(state.caught[setupKind]||{}).length;
+  document.getElementById('setup-progress').textContent = `${caughtInKind} / ${items.length}`;
+  document.getElementById('setup-counter').textContent = totalCaught();
+  for (const k of ['fish','bugs','sea']) {
+    document.getElementById(`setup-c-${k}`).textContent = `${Object.keys(state.caught[k]||{}).length}/${DATA[k].length}`;
+  }
+  // Auto-scroll to first hit if search
+  if (search) {
+    const firstHit = document.querySelector('.setup-grid .cell.hit');
+    if (firstHit) firstHit.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+}
+
+function renderStats() {
+  document.getElementById('stat-total-caught').textContent = totalCaught();
+  const month = new Date().getMonth() + 1;
+  const monthItems = allCritters().filter(c => c.m.includes(month));
+  const monthCaught = monthItems.filter(c => isCaught(c.k, c.i)).length;
+  document.getElementById('stat-month-caught').textContent = monthCaught;
+  document.getElementById('stat-month-total').textContent = monthItems.length;
+}
+
+function renderHeaderDates() {
+  const now = new Date();
+  document.getElementById('tab-today-date').textContent =
+    `${DAYS_FR[now.getDay()]} ${now.getDate()} ${MONTHS_FR_SHORT[now.getMonth()]}`;
+  document.getElementById('tab-month-name').textContent = MONTHS_FR[viewMonth - 1];
+}
+
+function renderAll() {
+  renderHeaderDates();
+  renderStats();
+  if (currentView === 'today') renderToday();
+  else if (currentView === 'month') renderMonth();
+  else if (currentView === 'setup') renderSetup();
+}
+
+// Live clock
+function updateClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  document.getElementById('live-clock').textContent = `${hh}:${mm}`;
+}
+updateClock(); setInterval(updateClock, 30000);
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentView = b.dataset.view;
+    document.querySelector(`.view-${currentView}`).classList.add('active');
+    renderAll();
+  });
+});
+
+// Filters
+document.querySelectorAll('[data-fk]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-fk]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    filterKind = b.dataset.fk;
+    renderAll();
+  });
+});
+document.querySelector('[data-fc="missing"]').addEventListener('click', e => {
+  filterCaught = !filterCaught;
+  e.target.classList.toggle('active', filterCaught);
+  renderAll();
+});
+document.querySelector('[data-fc="rain"]').addEventListener('click', e => {
+  filterRain = !filterRain;
+  e.target.classList.toggle('active', filterRain);
+  renderAll();
+});
+
+// Card clicks (event delegation)
+document.addEventListener('click', e => {
+  const card = e.target.closest('.critter');
+  if (card) {
+    const kind = card.dataset.kind, id = parseInt(card.dataset.id);
+    const wasCaught = toggleCaught(kind, id);
+    const c = getCritter(kind, id);
+    showToast(wasCaught ? `${c.fr} décochée` : `✓ ${c.fr} capturée`);
+    return;
+  }
+  const mini = e.target.closest('.cell');
+  if (mini) {
+    const kind = mini.dataset.kind, id = parseInt(mini.dataset.id);
+    toggleCaught(kind, id, false); // setup mode = no toast spam
+    return;
+  }
+});
+
+// Setup search
+document.getElementById('setup-search').addEventListener('input', () => {
+  if (currentView === 'setup') renderSetup();
+});
+
+// Setup toggle icons mode
+document.getElementById('toggle-icons').addEventListener('click', e => {
+  const grid = document.getElementById('setup-grid');
+  const on = grid.classList.toggle('show-icons');
+  e.target.classList.toggle('primary', on);
+  e.target.textContent = on ? 'Mode silhouettes' : 'Afficher les icônes';
+});
+
+// Month nav
+document.getElementById('prev-month').addEventListener('click', () => {
+  viewMonth = viewMonth === 1 ? 12 : viewMonth - 1;
+  renderMonth();
+  renderHeaderDates();
+});
+document.getElementById('next-month').addEventListener('click', () => {
+  viewMonth = viewMonth === 12 ? 1 : viewMonth + 1;
+  renderMonth();
+  renderHeaderDates();
+});
+
+// Setup tabs
+document.querySelectorAll('[data-sk]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-sk]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    setupKind = b.dataset.sk;
+    renderSetup();
+  });
+});
+document.getElementById('check-all').addEventListener('click', () => {
+  if (!confirm(`Cocher TOUTES les ${DATA[setupKind].length} bestioles de cette catégorie ?`)) return;
+  for (const c of DATA[setupKind]) {
+    if (!isCaught(c.k, c.i)) state.caught[c.k][c.i] = null;
+  }
+  saveState(); renderAll();
+});
+document.getElementById('uncheck-all').addEventListener('click', () => {
+  if (!confirm(`Décocher toutes les bestioles de ${KIND_LABEL[setupKind]} ?`)) return;
+  state.caught[setupKind] = {};
+  saveState(); renderAll();
+});
+
+// Modal helpers
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modal-title');
+const modalMsg = document.getElementById('modal-msg');
+const modalTextarea = document.getElementById('modal-textarea');
+const modalActions = document.getElementById('modal-actions');
+function openModal({title, message, value, readonly, actions}) {
+  modalTitle.textContent = title;
+  modalMsg.textContent = message || '';
+  modalMsg.style.display = message ? '' : 'none';
+  modalTextarea.value = value || '';
+  modalTextarea.readOnly = !!readonly;
+  modalActions.innerHTML = '';
+  for (const a of actions) {
+    const b = document.createElement('button');
+    b.className = a.primary ? 'btn primary' : 'btn';
+    b.textContent = a.label;
+    b.onclick = () => a.onClick(modalTextarea.value);
+    modalActions.appendChild(b);
+  }
+  modal.classList.add('show');
+  if (value) setTimeout(() => modalTextarea.select(), 50);
+}
+function closeModal() { modal.classList.remove('show'); }
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+// Export / import
+document.getElementById('export-data').addEventListener('click', () => {
+  const json = JSON.stringify({...state, exportedAt: new Date().toISOString()}, null, 2);
+  const counts = ['fish','bugs','sea'].map(k => `${Object.keys(state.caught[k]||{}).length} ${k}`).join(' · ');
+  openModal({
+    title: 'Export de la progression',
+    message: `${totalCaught()} / 200 capturées · ${counts} · ${json.length} octets`,
+    value: json,
+    readonly: true,
+    actions: [
+      {
+        label: '📋 Copier dans le presse-papier',
+        primary: true,
+        onClick: async (v) => {
+          try {
+            await navigator.clipboard.writeText(v);
+            showToast('Copié dans le presse-papier');
+            closeModal();
+          } catch (e) {
+            modalTextarea.focus();
+            modalTextarea.select();
+            try {
+              document.execCommand('copy');
+              showToast('Copié (méthode legacy)');
+              closeModal();
+            } catch (e2) {
+              showToast('Sélectionne le texte et fais Ctrl+C');
+            }
+          }
+        }
+      },
+      {
+        label: '↓ Télécharger fichier',
+        onClick: (v) => {
+          try {
+            const blob = new Blob([v], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bebetopedia-${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Téléchargement lancé');
+          } catch (e) {
+            showToast('Téléchargement bloqué — utilise Copier');
+          }
+        }
+      },
+      { label: 'Fermer', onClick: closeModal }
+    ]
+  });
+});
+
+document.getElementById('import-data').addEventListener('click', () => {
+  openModal({
+    title: 'Importer une progression',
+    message: 'Colle ici le JSON exporté, ou charge un fichier',
+    value: '',
+    actions: [
+      {
+        label: '📁 Charger un fichier',
+        onClick: () => {
+          closeModal();
+          document.getElementById('import-file').click();
+        }
+      },
+      {
+        label: '✓ Appliquer',
+        primary: true,
+        onClick: (v) => {
+          try {
+            const data = JSON.parse(v);
+            if (!data.caught) throw new Error('format');
+            if (!confirm('Remplacer la progression actuelle ?')) return;
+            state = { caught: data.caught };
+            saveState(); renderAll();
+            closeModal();
+            showToast('Progression importée');
+          } catch (e) {
+            alert('JSON invalide.');
+          }
+        }
+      },
+      { label: 'Annuler', onClick: closeModal }
+    ]
+  });
+});
+document.getElementById('import-file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.target.result);
+      if (data.caught) {
+        if (!confirm('Remplacer la progression actuelle ?')) return;
+        state = { caught: data.caught };
+        saveState(); renderAll();
+        showToast('Progression importée');
+      }
+    } catch (err) { alert('Fichier invalide.'); }
+  };
+  r.readAsText(f);
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>
