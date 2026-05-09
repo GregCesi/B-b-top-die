@@ -14,8 +14,10 @@ const props = defineProps<{
 const store = useCaughtStore()
 const { show } = useToast()
 const { currentMonth } = useCurrentTime()
+const { app } = useRuntimeConfig()
 
 const caught = computed(() => store.isCaught(props.critter.k, props.critter.i))
+const iconSrc = computed(() => app.baseURL.replace(/\/$/, '') + props.critter.ic)
 
 const KIND_LABELS: Record<string, string> = { fish: 'Poisson', bugs: 'Insecte', sea: 'Marin' }
 
@@ -45,7 +47,7 @@ function toggle() {
     <div class="icon-wrap">
       <img
         class="icon"
-        :src="critter.ic"
+        :src="iconSrc"
         :alt="critter.fr"
         width="56"
         height="56"

@@ -9,8 +9,10 @@ const props = defineProps<{
 }>()
 
 const store = useCaughtStore()
+const { app } = useRuntimeConfig()
 
 const caught = computed(() => store.isCaught(props.critter.k, props.critter.i))
+const iconSrc = computed(() => app.baseURL.replace(/\/$/, '') + props.critter.ic)
 
 function toggle() {
   store.toggle(props.critter.k, props.critter.i)
@@ -31,7 +33,7 @@ function toggle() {
     <span class="num">#{{ String(critter.i).padStart(2, '0') }}</span>
     <span class="icon">
       <img
-        :src="critter.ic"
+        :src="iconSrc"
         :alt="critter.fr"
         width="50"
         height="50"
