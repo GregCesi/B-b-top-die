@@ -7,14 +7,18 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "build:dataset": "npx tsx scripts/build-dataset.ts",
+    "build:dataset:no-icons": "npx tsx scripts/build-dataset.ts --no-icons"
   },
   "dependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@pinia/nuxt": "^0.11.3",
     "@vite-pwa/nuxt": "^1.1.1",
+    "@vueuse/core": "^14.3.0",
     "@vueuse/nuxt": "^14.3.0",
     "nuxt": "^3.21.4",
+    "pinia": "^3.0.4",
     "vue": "^3.5.33",
     "vue-router": "^5.0.6"
   },

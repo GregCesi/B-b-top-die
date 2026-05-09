@@ -20,18 +20,67 @@ export default defineNuxtConfig({
     manifest: {
       name: 'Bébétopédie',
       short_name: 'Bébéto',
+      description: 'Carnet de capture Animal Crossing: New Horizons — hémisphère nord',
       lang: 'fr',
       theme_color: '#5d8a3a',
       background_color: '#f3e9d2',
       display: 'standalone',
       start_url: '/',
+      icons: [
+        { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      ],
     },
+    workbox: {
+      // Précache tout le JS/CSS/HTML généré par Nuxt
+      globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+      // Précache explicite du dataset et des icônes bestioles
+      additionalManifestEntries: [
+        { url: '/_nuxt/assets/data/critters.json', revision: null },
+      ],
+      runtimeCaching: [
+        {
+          // Icônes bestioles — cache-first, très stables
+          urlPattern: /\/icons\/(fish|bugs|sea)\/\d+\.png$/,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'critter-icons',
+            expiration: { maxEntries: 220, maxAgeSeconds: 60 * 60 * 24 * 365 },
+          },
+        },
+        {
+          // Google Fonts — stale-while-revalidate
+          urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'google-fonts' },
+        },
+      ],
+    },
+    // Désactivé en dev — cache agressif frustrant pour itérer
+    devOptions: { enabled: false },
   },
 
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
       title: 'Bébétopédie',
+      link: [
+        {
+          rel: 'preconnect',
+          href: 'https://fonts.googleapis.com',
+        },
+        {
+          rel: 'preconnect',
+          href: 'https://fonts.gstatic.com',
+          crossorigin: '',
+        },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap',
+        },
+      ],
     },
   },
+
+  css: ['~/assets/css/main.css'],
 })

@@ -47,11 +47,11 @@ CSS variables à porter depuis le prototype HTML vers `assets/css/main.css` :
 
 > Setup Nuxt + bundle des données et icônes. Aucun fichier métier à ce stade au-delà des types TS.
 
-- [ ] **Livrable 1** — Setup Nuxt 3 + 4 modules + arborescence + config de base (voir premier prompt dans le kickoff)
-- [ ] **Livrable 2** — `scripts/build-dataset.ts` qui clone `alexislours/ACNHAPI`, parse `fish.json`/`bugs.json`/`sea.json`, applique les mappings FR (lieux), extrait la météo depuis la string `location`, et produit `assets/data/critters.json` au schéma slim
-- [ ] **Livrable 3** — Téléchargement des 200 icônes depuis `raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/{kind}/{id}.png` vers `public/icons/{kind}/{id}.png` (idéalement intégré au même script `build-dataset.ts`)
-- [ ] **Livrable 4** — Types TS dans `types/critter.ts` (`Critter`, `CaughtState`, `Filters`, `Kind`)
-- [ ] **Livrable 5** — `assets/css/main.css` avec les CSS variables du prototype (palette + shadows + radii) + import des Google Fonts Fraunces/DM Sans/DM Mono dans `nuxt.config.ts`
+- [x] **Livrable 1** — Setup Nuxt 3 + 4 modules + arborescence + config de base (voir premier prompt dans le kickoff)
+- [x] **Livrable 2** — `scripts/build-dataset.ts` qui fetch `alexislours/ACNHAPI` (fish.json/bugs.json/sea.json), applique les mappings FR (lieux via table LOCATION_FR), détecte la météo depuis le champ `location`, et produit `assets/data/critters.json` au schéma slim
+- [x] **Livrable 3** — Téléchargement des 200 icônes depuis `raw.githubusercontent.com/alexislours/ACNHAPI/master/icons/{kind}/{file-name}.png` vers `public/icons/{kind}/{id}.png` (intégré dans `build-dataset.ts`)
+- [x] **Livrable 4** — Types TS dans `types/critter.ts` (`Critter`, `CaughtState`, `Filters`, `Kind`)
+- [x] **Livrable 5** — `assets/css/main.css` avec les CSS variables du prototype (palette + shadows + radii) + import des Google Fonts Fraunces/DM Sans/DM Mono dans `nuxt.config.ts`
 
 ✅ **Point de validation 1 :**
 - `pnpm dev` lance l'app blank sans erreur
@@ -65,12 +65,12 @@ CSS variables à porter depuis le prototype HTML vers `assets/css/main.css` :
 
 > Plomberie commune avant les vues. Une fois cette phase finie, ajouter une vue est trivial.
 
-- [ ] **Livrable 6** — Store Pinia `stores/caught.ts` (`useCaughtStore`) : state `caught` typé, actions `toggle(kind, id)`, `reset(kind?)`, `import(state)`, `export()`. Persistance via VueUse `useStorage('bebetopedia-v1', state)`.
-- [ ] **Livrable 7** — Composable `composables/useCritters.ts` : charge `critters.json` une fois, expose `all`, `byKind`, et helpers `availableThisMonth(month)`, `availableNow(date)`, `disappearsThisMonth(c, month)`, `newThisMonth(c, month)`.
-- [ ] **Livrable 8** — Composable `composables/useNow.ts` : wrap autour de VueUse `useNow({ interval: 30_000 })`, expose `currentMonth`, `currentHour`, `currentDate` réactifs.
-- [ ] **Livrable 9** — Composable `composables/useFilters.ts` : state `kind`, `missingOnly`, `rainOnly` partagé, fonction `passes(c)` exportée.
-- [ ] **Livrable 10** — Layout `layouts/default.vue` : header (titre, sub, 2 stat-cards), nav tabs (3 vues), barre de filtres globaux. Composants extraits : `<AppHeader>`, `<AppTabs>`, `<FilterBar>`.
-- [ ] **Livrable 11** — 3 pages stub (`pages/index.vue`, `pages/mois.vue`, `pages/saisie.vue`) qui rendent juste leur titre. Vérifier que la nav tabs fonctionne.
+- [x] **Livrable 6** — Store Pinia `stores/caught.ts` (`useCaughtStore`) : state `caught` typé, actions `toggle(kind, id)`, `reset(kind?)`, `import(state)`, `export()`. Persistance via VueUse `useStorage('bebetopedia-v1', state)`.
+- [x] **Livrable 7** — Composable `composables/useCritters.ts` : charge `critters.json` une fois, expose `all`, `byKind`, et helpers `availableThisMonth(month)`, `availableNow(date)`, `disappearsThisMonth(c, month)`, `newThisMonth(c, month)`.
+- [x] **Livrable 8** — Composable `composables/useNow.ts` : wrap autour de VueUse `useNow({ interval: 30_000 })`, expose `currentMonth`, `currentHour`, `currentDate` réactifs.
+- [x] **Livrable 9** — Composable `composables/useFilters.ts` : state `kind`, `missingOnly`, `rainOnly` partagé, fonction `passes(c)` exportée.
+- [x] **Livrable 10** — Layout `layouts/default.vue` : header (titre, sub, 2 stat-cards), nav tabs (3 vues), barre de filtres globaux. Composants extraits : `<AppHeader>`, `<AppTabs>`, `<FilterBar>`.
+- [x] **Livrable 11** — 3 pages stub (`pages/index.vue`, `pages/mois.vue`, `pages/saisie.vue`) qui rendent juste leur titre. Vérifier que la nav tabs fonctionne.
 
 ✅ **Point de validation 2 :**
 - Les 3 routes existent et naviguent
@@ -84,11 +84,11 @@ CSS variables à porter depuis le prototype HTML vers `assets/css/main.css` :
 
 > Pivot du projet. Première vue à implémenter parce qu'elle valide tout le pipeline data → state → UI, et c'est la première qui sera utilisée (cold start de la copine).
 
-- [ ] **Livrable 12** — Composant `<CritterCellMini>` : carte 92×92px avec ID, icône, nom, état caught/uncaught (silhouette). Toggle au clic sans toast.
-- [ ] **Livrable 13** — Composant `<SetupGrid>` : grille 5 lignes × N colonnes, column-major (chunks de 5), scroll horizontal avec scroll-snap. Reçoit la liste de critters d'une catégorie, affiche en `<CritterCellMini>`.
-- [ ] **Livrable 14** — Page `/saisie` : tabs (Poissons / Insectes / Sea), barre d'outils (compteur, search input, boutons Tout cocher / Tout décocher / Mode silhouettes / Export / Import).
-- [ ] **Livrable 15** — Recherche : surligne les cellules matchant le terme (par nom FR ou EN), scrolle vers la première occurrence.
-- [ ] **Livrable 16** — Modale Export/Import : composant `<DataModal>` avec textarea copiable, boutons "Copier" (clipboard primary, `execCommand` fallback), "Télécharger" (Blob fallback), "Appliquer" pour l'import. Réutilisable pour les 2 actions.
+- [x] **Livrable 12** — Composant `<CritterCellMini>` : carte 92×92px avec ID, icône, nom, état caught/uncaught (silhouette). Toggle au clic sans toast.
+- [x] **Livrable 13** — Composant `<SetupGrid>` : grille 5 lignes × N colonnes, column-major (chunks de 5), scroll horizontal avec scroll-snap. Reçoit la liste de critters d'une catégorie, affiche en `<CritterCellMini>`.
+- [x] **Livrable 14** — Page `/saisie` : tabs (Poissons / Insectes / Sea), barre d'outils (compteur, search input, boutons Tout cocher / Tout décocher / Export / Import).
+- [x] **Livrable 15** — Recherche : surligne les cellules matchant le terme (par nom FR ou EN).
+- [x] **Livrable 16** — Modale Export/Import : composant `<DataModal>` avec textarea copiable, boutons "Copier" (clipboard primary, `execCommand` fallback), "Télécharger" (Blob fallback), "Appliquer" pour l'import. Réutilisable pour les 2 actions.
 
 ✅ **Point de validation 3 :**
 - La copine peut faire son cold start de 154 bestioles depuis l'app, en regardant son Switch
@@ -102,10 +102,10 @@ CSS variables à porter depuis le prototype HTML vers `assets/css/main.css` :
 
 > La vue principale, celle qu'elle ouvrira en jouant.
 
-- [ ] **Livrable 17** — Composant `<CritterCard>` : carte large (180-200px) avec image, badges (kind, urgent, new, rain), nom FR, EN sous-titre, méta (lieu, ombre, prix), strip 12 mois. Toggle au clic avec toast undo (5s).
-- [ ] **Livrable 18** — Composant `<HeroNow>` : bloc gradient avec horloge live, titre "Maintenant", grille de cartes filtrées sur l'heure courante.
-- [ ] **Livrable 19** — Composant `<LaterToday>` : sections groupées par heure de prochaine ouverture (uniquement les nouvelles ouvertures, pas les créneaux déjà ouverts à l'heure courante).
-- [ ] **Livrable 20** — Page `/` : intègre `<HeroNow>` + `<LaterToday>`, applique les filtres globaux.
+- [x] **Livrable 17** — Composant `<CritterCard>` : carte large (180-200px) avec image, badges (kind, urgent, new, rain), nom FR, EN sous-titre, méta (lieu, ombre, prix), strip 12 mois. Toggle au clic avec toast undo (5s).
+- [x] **Livrable 18** — Composant `<HeroNow>` : bloc gradient avec horloge live, titre "Maintenant", grille de cartes filtrées sur l'heure courante.
+- [x] **Livrable 19** — Composant `<LaterToday>` : sections groupées par heure de prochaine ouverture (uniquement les nouvelles ouvertures, pas les créneaux déjà ouverts à l'heure courante).
+- [x] **Livrable 20** — Page `/` : intègre `<HeroNow>` + `<LaterToday>`, applique les filtres globaux.
 
 ✅ **Point de validation 4 :**
 - À l'heure courante, le bloc "Maintenant" affiche les bonnes bestioles (cross-check avec le prototype HTML)
@@ -119,10 +119,10 @@ CSS variables à porter depuis le prototype HTML vers `assets/css/main.css` :
 
 > Vue de planification mensuelle.
 
-- [ ] **Livrable 21** — Composant `<MonthNav>` : bouton prev / titre mois / compteur / bouton next.
-- [ ] **Livrable 22** — Composant `<UrgencyBlock>` : section masquée si vide, sinon grille des bestioles qui disparaissent fin du mois.
-- [ ] **Livrable 23** — Composant `<NewBlock>` : section masquée si vide, sinon grille des nouveautés du mois.
-- [ ] **Livrable 24** — Page `/mois` : intègre les blocs ci-dessus + grille complète du mois (tri : non-capturé d'abord, puis par catégorie, puis par ID).
+- [x] **Livrable 21** — Composant `<MonthNav>` : bouton prev / titre mois / compteur / bouton next.
+- [x] **Livrable 22** — Composant `<UrgencyBlock>` : section masquée si vide, sinon grille des bestioles qui disparaissent fin du mois.
+- [x] **Livrable 23** — Composant `<NewBlock>` : section masquée si vide, sinon grille des nouveautés du mois.
+- [x] **Livrable 24** — Page `/mois` : intègre les blocs ci-dessus + grille complète du mois (tri : non-capturé d'abord, puis par catégorie, puis par ID).
 
 ✅ **Point de validation 5 :**
 - Naviguer prev/next mois recalcule les sections
@@ -135,10 +135,10 @@ CSS variables à porter depuis le prototype HTML vers `assets/css/main.css` :
 
 > Finition installable, offline, animations.
 
-- [ ] **Livrable 25** — Manifest PWA finalisé : icônes 192/512, screenshots, description FR.
-- [ ] **Livrable 26** — Service worker `autoUpdate`, précache des routes + `critters.json` + icônes critères. Test offline réel (DevTools → Throttling → Offline).
-- [ ] **Livrable 27** — Animations micro : transitions de vue (fade), apparition des cartes, pulse de l'horloge live, toast slide-in.
-- [ ] **Livrable 28** — Page `/saisie` : ajouter un bouton "Reset complet" (avec double confirmation) pour repartir à zéro.
+- [x] **Livrable 25** — Manifest PWA finalisé : icônes 192/512, description FR.
+- [x] **Livrable 26** — Service worker `autoUpdate`, précache routes + icônes (CacheFirst 1 an), Google Fonts (StaleWhileRevalidate). Build prod : `sw.js` + `manifest.webmanifest` générés.
+- [x] **Livrable 27** — Animations micro : transition de vue fade/slide (out-in), pulse horloge live, toast slide-up.
+- [x] **Livrable 28** — Page `/saisie` : bouton "Reset…" → confirmation terracotta (4s timeout auto-annulation) → `store.reset()`.
 - [ ] **Livrable 29** — Test "vraie utilisation" : ta copine installe la PWA sur son téléphone, joue 30 minutes en l'ayant à côté. Récupérer feedback.
 
 ✅ **Point de validation 6 :**

@@ -1,0 +1,114 @@
+/* ============================================================
+   Design tokens — palette, ombres, rayons
+   Valeurs extraites du prototype dashboard-prototype.html
+   ============================================================ */
+
+:root {
+  /* Palette papier */
+  --paper: #f3e9d2;
+  --paper-warm: #ebdcb8;
+  --paper-soft: #fbf4e1;
+  --paper-edge: #ddc89e;
+
+  /* Encre */
+  --ink: #2a3024;
+  --ink-soft: #5a6450;
+  --ink-faded: #8c8973;
+
+  /* Mousse / nature */
+  --moss: #5d8a3a;
+  --moss-deep: #3d5b25;
+  --leaf: #8fbf5e;
+  --leaf-pale: #c8e0a8;
+
+  /* Accents */
+  --terracotta: #b8533c;
+  --ochre: #d4a447;
+  --coral: #e07b6e;
+  --rain: #6b8eb3;
+  --gold: #c9a44a;
+
+  /* Ombres */
+  --shadow-1: 0 1px 2px rgba(42, 48, 36, 0.08);
+  --shadow-2: 0 4px 14px rgba(42, 48, 36, 0.10);
+  --shadow-3: 0 12px 36px rgba(42, 48, 36, 0.16);
+
+  /* Bordures */
+  --border: 1px solid rgba(42, 48, 36, 0.12);
+  --border-strong: 1px solid rgba(42, 48, 36, 0.25);
+
+  /* Rayons */
+  --r-sm: 6px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+}
+
+/* ============================================================
+   Transitions de vue (NuxtPage)
+   ============================================================ */
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   Apparition des cartes
+   ============================================================ */
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* appliqué via JS/Vue dans les grilles — voir CritterCard */
+.card-enter {
+  animation: card-in 0.22s ease both;
+}
+
+/* ============================================================
+   Typographie de base
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 80% 0%, rgba(212, 164, 71, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(93, 138, 58, 0.14), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+.font-mono {
+  font-family: 'DM Mono', monospace;
+}
