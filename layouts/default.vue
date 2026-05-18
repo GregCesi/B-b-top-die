@@ -11,6 +11,7 @@
     </main>
 
     <ToastUndo />
+    <CritterDetailModal />
   </div>
 </template>
 

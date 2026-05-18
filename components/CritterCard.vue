@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useCaughtStore } from '~/stores/caught'
-import { useToast } from '~/composables/useToast'
 import { useCurrentTime } from '~/composables/useNow'
+import { useCritterDetail } from '~/composables/useCritterDetail'
 import type { Critter } from '~/types/critter'
 
 const props = defineProps<{
@@ -12,8 +12,8 @@ const props = defineProps<{
 }>()
 
 const store = useCaughtStore()
-const { show } = useToast()
 const { currentMonth } = useCurrentTime()
+const { open } = useCritterDetail()
 const { app } = useRuntimeConfig()
 
 const caught = computed(() => store.isCaught(props.critter.k, props.critter.i))
@@ -23,12 +23,8 @@ const KIND_LABELS: Record<string, string> = { fish: 'Poisson', bugs: 'Insecte', 
 
 const MONTHS_SHORT = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 
-function toggle() {
-  const wasC = caught.value
-  store.toggle(props.critter.k, props.critter.i)
-  const name = props.critter.fr
-  const msg = wasC ? `Retiré : ${name}` : `Capturé : ${name} ✓`
-  show(msg, () => store.toggle(props.critter.k, props.critter.i))
+function openDetail() {
+  open(props.critter)
 }
 </script>
 
@@ -36,12 +32,11 @@ function toggle() {
   <div
     class="card"
     :class="{ caught }"
-    role="checkbox"
-    :aria-checked="caught"
-    :aria-label="`${critter.fr} — ${caught ? 'capturé' : 'non capturé'}`"
+    role="button"
+    :aria-label="`${critter.fr} — voir les détails (${caught ? 'capturé' : 'non capturé'})`"
     tabindex="0"
-    @click="toggle"
-    @keydown.enter.space.prevent="toggle"
+    @click="openDetail"
+    @keydown.enter.space.prevent="openDetail"
   >
     <!-- Icône -->
     <div class="icon-wrap">

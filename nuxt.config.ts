@@ -3,11 +3,23 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  ssr: false,
+  // Workaround Nuxt 3.21.x bug: ssr: false triggers a race condition where
+  // NUXT_VITE_NODE_OPTIONS.socketPath is not set before vite-node loads.
+  // Using ssr: true + route rules achieves the same SPA behavior without the bug.
+  // Revert to `ssr: false` once upgraded to Nuxt >= 3.21.7 (fix: PR #34959).
+  ssr: true,
+  nitro: {
+    routeRules: {
+      '/**': { ssr: false },
+    },
+  },
 
   typescript: {
     strict: true,
-    typeCheck: true,
+    // Désactivé en dev (bug Nuxt 3.21 : vue-tsc en watch entre en conflit avec
+    // l'IPC vite-node de Nitro, cf. ERROR `NUXT_VITE_NODE_OPTIONS.socketPath`).
+    // Vérif TS à la demande via `pnpm typecheck`.
+    typeCheck: false,
   },
 
   modules: [

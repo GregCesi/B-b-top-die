@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit",
     "build:dataset": "npx tsx scripts/build-dataset.ts",
     "build:dataset:no-icons": "npx tsx scripts/build-dataset.ts --no-icons"
   },
